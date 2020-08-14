@@ -103,3 +103,29 @@ python dropengine.py --build [..snip..] --dkeys dapples doranges dgrapes dpears 
 **_Note: You must provide an EKey modules for every DKey module you pass to DropEngine, and vice versa._**
 
 **_Note: EKey and DKey modules must be passed to DropEngine in the same order. For example, if you plan on using EKey modules A, B, and C, which correspond to DKey modules 1, 2, and 3 respectively, then you must pass them as follows: --ekeys A B C --dkeys 1 2 3._**
+
+# Mutators
+
+DropEngine supports the use of Mutator modules to transform variable, function, and class names found within generated payloads. This allows generated payloads to circumvent signature-based detections.
+
+![](https://raw.githubusercontent.com/s0lst1c3/readme-images/master/symbolic-mutation-diagram.png)
+
+## Selecting Mutators
+
+You can select a single mutator per payload. Additionally, mutators are Interface agnostic, which means you don't have to worry about finding one that is compatible with the rest of your payload.
+
+To list all available mutator payloads, just use the `--list` flag as shown in the following example.
+
+**Command:**
+```
+python dropengine.py --list mutators
+```
+
+To specify a mutator to use with the
+
+To instruct DropEngine to use a specific mutator, use the `--mutator` flag as shown below.
+
+**Command:**
+```
+python dropengine.py --build [..snip..] --mutator rot13 [..snip..]
+```
