@@ -1,10 +1,28 @@
+DropEngine uses payload encryption to make droppers resistant to both reverse engineering efforts and signature-based detections. This capability is facilitated by the following module types:
+
+* Crypters - Used to encrypt shellcode before it included in the rendered payload. All Crypters correspond to at least one Decrypter module.
+* EKeys - Used to derive encryption keys that can be used by Crypter modules
+* Decrypters - Subroutines that are rendered into the generated payload that can be used to reverse the encryption provided by one or more Crypter modules.
+* DKeys - Used to derive decryption keys that can be used by Decrypter modules.
+
+These module types are described in the sections that follow.
+
+# Crypters and Decrypters
+
+## Selecting Crypters and Decrypters
+
+You can only select one Crypter and one Decrypter per generated payload. The Crypter and Decrypter you select must be compatible with one another, as well as the interface module that you are using.
+
+To list all Crypter and Decrypter modules that are compatible with your interface, use the `--list`, `--compatible`, and `--interface` flags as described in __link to generalized guide here__.
+
+Once you've chosen a set of Crypter and Decrypter modules, you can instruct DropEngine to run them using the `--crypter` and `--decrypter` flags as shown in the following example.
+
+**Command:**
+```
+python dropengine.py --build [..snip..] --crypter do_some_crypto --decrypter undo_some_crypto [..snip..]
+```
+
 # EKeys and DKeys
-
-![](https://raw.githubusercontent.com/s0lst1c3/readme-images/master/yay-keys.jpg)
-
-## Overview
-
-DropEngine uses payload encryption to make droppers resistant to both reverse engineering efforts and signature-based detections. This capability is facilitated by EKey and DKey modules.
 
 EKey modules are executed prior to payload generation, and are used to derive encryption keys that can be used by DropEngine's Crypter module to encrypt the payload. DKey modules are rendered into the payload itself, and are used to derive the keys used by the payload Decrypter component to convert the encrypted shellcode into plaintext.
 
