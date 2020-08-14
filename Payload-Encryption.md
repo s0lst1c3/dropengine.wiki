@@ -9,6 +9,8 @@ These module types are described in the sections that follow.
 
 # Crypters and Decrypters
 
+Crypters are Input Modules that convert plaintext shellcode into ciphertext. Decrypters are Output Modules that generate a payload component that can be used to reverse the effects of a Crypter module.
+
 ## Selecting Crypters and Decrypters
 
 You can only select one Crypter and one Decrypter per generated payload. The Crypter and Decrypter you select must be compatible with one another, as well as the interface module that you are using.
