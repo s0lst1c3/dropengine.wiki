@@ -1,3 +1,49 @@
+# Interfaces
+
+Interface modules are used to orchestrate the payload creation process and facilitate data transfer between individual payload components. Interfaces typically implement the following workflow:
+
+1. Mutate symbols - the Interface systematically mutates the symbols of all Output Modules using the selected Mutator module
+2. Merge Imports - the Interface consolidates all Output Module dependencies into a single list, eliminating any duplicates
+3. Run Input Modules - the Interfaces runs all Input Modules. The results of all EKey modules are combined into a single encryption key. The selected crypter module is used to convert the shellcode into ciphertext.
+4. Transfer data to Output Modules - The Interface facilitates the transfer of any data that needs to be sent between output / input modules.
+5. Payload rendering - all output modules are rendered and combined into a single payload
+
+The exact steps involved with this process may differ depending on the target programming language or environment.
+
+## Selecting Interfaces
+
+You should try to select an interface that matches the programming language or environment that your payload will be written in. For example, if you are creating a .NET payload written in C#, you need to select the interface module that corresponds to that format.
+
+To list all available interfaces, use the `--list` flag as shown in the following example.
+
+**Command:**
+```
+python dropengine.py --list interfaces
+```
+
+To instruct DropEngine to use a specific interface, use the `--interface` flag as shown below.
+
+**Command:**
+```
+python dropengine.py --build [..snip..] --interface some_interface_type [..snip..]
+```
+
+# Runners
+Runners are outer wrappers that encapsulate the entirety of the payload. These are typically LOLBAS / LOLBIN specific formats such MSBuild or HTA files. In essence, runners are the "type" of payload that you are building.
+
+## Selecting Runners
+You can only select one Runner per payload, and the Runner you select must be compatible with the Interface you are using.
+
+To list all Runners that are compatible with your interface, use the `--list`, `--compatible`, and `--interface` flags as described in __link to generalized guide here__.
+
+Once you've chosen a Runner, you can use the `--runner` flag to instruct DropEngine to use it, as shown in the following example.
+
+**Command:**
+```
+python dropengine.py --build [..snip..] --runner msbuild_runner [..snip..]
+```
+# Label this
+
 DropEngine uses payload encryption to make droppers resistant to both reverse engineering efforts and signature-based detections. This capability is facilitated by the following module types:
 
 * Crypters - Used to encrypt shellcode before it included in the rendered payload. All Crypters correspond to at least one Decrypter module.
