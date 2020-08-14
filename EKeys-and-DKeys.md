@@ -4,7 +4,23 @@
 
 ## Overview
 
+DropEngine uses payload encryption to make droppers resistant to both reverse engineering efforts and signature-based detections. This capability is facilitated by EKey and DKey modules.
+
+EKey modules are executed prior to payload generation, and are used to derive encryption keys that can be used by DropEngine's Crypter module to encrypt the payload. DKey modules are rendered into the payload itself, and are used to derive the keys used by the payload Decrypter component to convert the encrypted shellcode into plaintext.
+
 ## Key Types
+
+DropEngine currently supports three basic key types:
+
+* Static
+* Environmental
+* Remote
+
+These key types are described in the subsections that follow.
+
+### Static
+
+Static keys are the most basic key type offered by DropEngine, and consist of a hard-coded encryption key that is stored within the payload itself. These keys can be advantageous in that they are highly simplistic and don't require a lot of moving parts. However, they offer no expectation of payload privacy in the event that your dropper is compromised.
 
 ### Environmental
 
@@ -30,7 +46,7 @@ When these modules are used as part of a payload, the encryption key is stored i
 
 The stored key can then be made available to the payload by running DropEngine's integrated key server, as shown in the following command:
 
-Command:
+**Command:**
 ```
 # make otk available on port 443
 python remote_otk_server.py --lport 443 --lhost 0.0.0.0
@@ -59,7 +75,7 @@ To list all EKeys and DKeys that are compatible with your interface, use the `--
 
 Once you've chosen a set EKey and DKey modules, you can instruct DropEngine to run them using the `--ekeys` and `--dkeys` flags as shown in the following example.
 
-Command:
+**Command:**
 ```
 python dropengine.py --build [..snip..] --dkeys dapples doranges dgrapes dpears --ekeys eapples, eoranges, egrapes, epears [..snip..]
 ```
