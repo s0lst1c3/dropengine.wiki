@@ -1,1 +1,1 @@
-stub
+Coming soon!
