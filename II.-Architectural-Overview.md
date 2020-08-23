@@ -6,8 +6,8 @@ Input modules are responsible for taking either generating or processing input t
 
 There are currently two types of input modules:
 
-* EKeys (Encryption Keys) - These modules are used to derive payload encryption keys
-* Crypters - These modules are used to encrypt the payload's shellcode using key data provided by the EKey modules
+* **EKeys (Encryption Keys)** - These modules are used to derive payload encryption keys
+* **Crypters** - These modules are used to encrypt the payload's shellcode using key data provided by the EKey modules
 
 All Input Modules must have at least one corresponding output module, as they perform some action that must either be **repeated** (e.g. key derivation) or **reversed** (e.g. encryption) by the payload on the target system.
 
