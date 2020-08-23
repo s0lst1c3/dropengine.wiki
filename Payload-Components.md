@@ -2,11 +2,11 @@
 
 Interface modules are used to orchestrate the payload creation process and facilitate data transfer between individual payload components. Interfaces typically implement the following workflow:
 
-1. Mutate symbols - the Interface systematically mutates the symbols of all Output Modules using the selected Mutator module
-2. Merge Imports - the Interface consolidates all Output Module dependencies into a single list, eliminating any duplicates
-3. Run Input Modules - the Interfaces runs all Input Modules. The results of all EKey modules are combined into a single encryption key. The selected crypter module is used to convert the shellcode into ciphertext.
-4. Transfer data to Output Modules - The Interface facilitates the transfer of any data that needs to be sent between output / input modules.
-5. Payload rendering - all output modules are rendered and combined into a single payload
+1. **Mutate symbols** - the Interface systematically mutates the symbols of all Output Modules using the selected Mutator module
+2. **Merge Imports** - the Interface consolidates all Output Module dependencies into a single list, eliminating any duplicates
+3. **Run Input Modules** - the Interfaces runs all Input Modules. The results of all EKey modules are combined into a single encryption key. The selected crypter module is used to convert the shellcode into ciphertext.
+4. **Transfer data to Output Modules** - The Interface facilitates the transfer of any data that needs to be sent between output / input modules.
+5. **Payload rendering** - all output modules are rendered and combined into a single payload
 
 The exact steps involved with this process may differ depending on the target programming language or environment.
 
@@ -46,10 +46,10 @@ python dropengine.py --build [..snip..] --runner msbuild_runner [..snip..]
 
 DropEngine uses payload encryption to make droppers resistant to both reverse engineering efforts and signature-based detections. This capability is facilitated by the following module types:
 
-* Crypters - Used to encrypt shellcode before it included in the rendered payload. All Crypters correspond to at least one Decrypter module.
-* EKeys - Used to derive encryption keys that can be used by Crypter modules
-* Decrypters - Subroutines that are rendered into the generated payload that can be used to reverse the encryption provided by one or more Crypter modules.
-* DKeys - Used to derive decryption keys that can be used by Decrypter modules.
+* **Crypters** - Used to encrypt shellcode before it included in the rendered payload. All Crypters correspond to at least one Decrypter module.
+* **EKeys** - Used to derive encryption keys that can be used by Crypter modules
+* **Decrypters** - Subroutines that are rendered into the generated payload that can be used to reverse the encryption provided by one or more Crypter modules.
+* **DKeys** - Used to derive decryption keys that can be used by Decrypter modules.
 
 These module types are described in the sections that follow.
 
@@ -78,9 +78,9 @@ EKey modules are executed prior to payload generation, and are used to derive en
 
 DropEngine currently supports three basic key types:
 
-* Static
-* Environmental
-* Remote
+* **Static**
+* **Environmental**
+* **Remote**
 
 These key types are described in the subsections that follow.
 
