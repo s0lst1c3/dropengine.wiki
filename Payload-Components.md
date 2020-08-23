@@ -42,7 +42,7 @@ Once you've chosen a Runner, you can use the `--runner` flag to instruct DropEng
 ```
 python dropengine.py --build [..snip..] --runner msbuild_runner [..snip..]
 ```
-# Label this
+# Payload Encryption
 
 DropEngine uses payload encryption to make droppers resistant to both reverse engineering efforts and signature-based detections. This capability is facilitated by the following module types:
 
