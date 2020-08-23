@@ -6,7 +6,7 @@ PreModules and PostModules are subroutines that execute before or after your pay
 
 You can select an arbitrary number of PreModules and PostModules to include in your payload, so long as they are compatible with the Interface module you selected. 
 
-To list all PreModules or PostModules that are compatible with your interface, use the `--list`, `--compatible`, and `--interface` flags as described in __link to generalized guide here__.
+To list all PreModules or PostModules that are compatible with your interface, use the `--list`, `--compatible`, and `--interface` flags as described in _**[II. Listing Modules](II.-Listing-Modules)**_.
 
 Once you chosen a set of PreModules and PostModules, you can instruct DropEngine to run them using the `--premodules` and `--postmodules` flags as shown in the following example.
 
