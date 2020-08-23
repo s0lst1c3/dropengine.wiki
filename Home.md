@@ -14,7 +14,7 @@ DropEngine (the "Software") and associated documentation is provided “AS IS”
 
 # How to Use This Guide
 
-DropEngine is a fairly complicated project in terms of both its functionality and implementation. The plan is to eventually abstract as much of this functionality as possible away from the user through the use of a cleverly designed UI. However, in the mean time, it is highly recommended that you use the following process to learn how to use DropEngine:
+DropEngine is a fairly complicated project in terms of both its functionality and implementation. The plan is to eventually abstract as much of this functionality as possible away from the user through the use of a cleverly designed UI. However, in the meantime, it is highly recommended that you use the following process to learn how to use DropEngine:
 
 1. Start with the [Quick Start Guide](Quick-Start-Guide). This will walk you through the process of creating a basic payload. Don't worry about understanding precisely what you're doing at this stage -- the idea is to provide context for the rest of the docs.
 2. Watch the associated [DEF CON RTV talk](https://www.youtube.com/watch?v=iiK2vBRMMSs) (optional). If you feel completely lost, this should help tremendously.
