@@ -1,8 +1,10 @@
-DropEngine uses payload encryption to make droppers resistant to both reverse engineering efforts and signature-based detections. This capability is facilitated by the following module types:
+Executors are Output Modules that generate the subroutine that defines how process execution should work within your payload. For example, if you wanted to use process hollowing as your payload's execution method, you'd select an Executor module that implemented this technique.
 
-* Crypters - Used to encrypt shellcode before it included in the rendered payload. All Crypters correspond to at least one Decrypter module.
-* EKeys - Used to derive encryption keys that can be used by Crypter modules
-* Decrypters - Subroutines that are rendered into the generated payload that can be used to reverse the encryption provided by one or more Crypter modules.
-* DKeys - Used to derive decryption keys that can be used by Decrypter modules.
+To list all Output Modules that are compatible with your interface, use the `--list`, `--compatible`, and `--interface` flags as described in __link to generalized guide here__.
 
-These module types are described in the sections that follow.
+Once you've chosen an Executor module, you can instruct DropEngine to use it with the `--executor` flag as shown in the following example.
+
+**Command:**
+```
+python dropengine.py --build [..snip..] --executor name_of_executor_module [..snip..]
+```
