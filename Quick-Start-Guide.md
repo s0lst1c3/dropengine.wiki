@@ -1,4 +1,6 @@
-# Constructing a Basic Payload
+# Wizard Mode
+
+# Command Line Mode
 
 ## Module Selection
 
