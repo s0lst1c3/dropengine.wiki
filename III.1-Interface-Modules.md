@@ -1,10 +1,10 @@
 Interface modules are used to orchestrate the payload creation process and facilitate data transfer between individual payload components. Interfaces typically implement the following workflow:
 
-1. Mutate symbols - the Interface systematically mutates the symbols of all Output Modules using the selected Mutator module
-2. Merge Imports - the Interface consolidates all Output Module dependencies into a single list, eliminating any duplicates
-3. Run Input Modules - the Interfaces runs all Input Modules. The results of all EKey modules are combined into a single encryption key. The selected crypter module is used to convert the shellcode into ciphertext.
-4. Transfer data to Output Modules - The Interface facilitates the transfer of any data that needs to be sent between output / input modules.
-5. Payload rendering - all output modules are rendered and combined into a single payload
+1. **Mutate symbols** - the Interface systematically mutates the symbols of all Output Modules using the selected Mutator module
+2. **Merge Imports** - the Interface consolidates all Output Module dependencies into a single list, eliminating any duplicates
+3. **Run Input Modules** - the Interfaces runs all Input Modules. The results of all EKey modules are combined into a single encryption key. The selected crypter module is used to convert the shellcode into ciphertext.
+4. **Transfer data to Output Modules** - The Interface facilitates the transfer of any data that needs to be sent between output / input modules.
+5. **Payload rendering** - all output modules are rendered and combined into a single payload
 
 The exact steps involved with this process may differ depending on the target programming language or environment.
 
