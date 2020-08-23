@@ -10,7 +10,7 @@ To list all PreModules or PostModules that are compatible with your interface, u
 
 Once you chosen a set of PreModules and PostModules, you can instruct DropEngine to run them using the `--premodules` and `--postmodules` flags as shown in the following example.
 
-Command:
+**Command:**
 ```
 python dropengine.py [..snip..] --premodules pre1 pre2 --postmodules postA postB [..snip..]
 ```
