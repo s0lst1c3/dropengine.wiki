@@ -73,6 +73,8 @@ python dropengine.py --shellcode shell.bin \
 -o example.csproj
 ```
 
-Of course, you'll need to select payload components that are compatible with one another, which is covered in the next section [II.-Listing-Modules](II.-Listing-Modules)
+Of course, you'll need to select payload components that are compatible with one another, which is covered in the next section [II.-Listing-Modules](II.-Listing-Modules).
+
+Detailed descriptions of all module types are provided in [Module-Types](Module-Types).
 
 
