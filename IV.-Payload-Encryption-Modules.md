@@ -15,7 +15,7 @@ Crypters are Input Modules that convert plaintext shellcode into ciphertext. Dec
 
 You can only select one Crypter and one Decrypter per generated payload. The Crypter and Decrypter you select must be compatible with one another, as well as the interface module that you are using.
 
-To list all Crypter and Decrypter modules that are compatible with your interface, use the `--list`, `--compatible`, and `--interface` flags as described in __link to generalized guide here__.
+To list all Crypter and Decrypter modules that are compatible with your interface, use the `--list`, `--compatible`, and `--interface` flags as described in _**[II. Listing Modules](II.-Listing-Modules)**_.
 
 Once you've chosen a set of Crypter and Decrypter modules, you can instruct DropEngine to run them using the `--crypter` and `--decrypter` flags as shown in the following example.
 
@@ -91,7 +91,7 @@ The exact syntax required to use Key Stacking is described in the next section.
 
 You can select and stack an arbitrary number of EKey and DKey modules. The only limitation is that you must select Ekey and Dkey modules that are compatible with one another, and are compatible with the interface that you're using.
 
-To list all EKeys and DKeys that are compatible with your interface, use the `--list`, `--compatible`, and `--interface` flags as described in __link to generalized guide here__.
+To list all EKeys and DKeys that are compatible with your interface, use the `--list`, `--compatible`, and `--interface` flags as described in _**[II. Listing Modules](II.-Listing-Modules)**_.
 
 Once you've chosen a set EKey and DKey modules, you can instruct DropEngine to run them using the `--ekeys` and `--dkeys` flags as shown in the following example.
 
