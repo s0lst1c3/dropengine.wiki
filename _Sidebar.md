@@ -9,7 +9,7 @@
 ## [Operational Guidance](Operational-Guidance)
 * ### [I. Building Payloads](I.-Building-Payloads)
 * ### [II. Listing Modules](II.-Listing-Modules)
-## [Modules Types](Module-Types)
+## [Module Types](Module-Types)
 * ### [I. Interfaces](I.-Interfaces)
 * ### [II. Runners](II.-Runners)
 * ### [III. Executors](III.-Executors)
