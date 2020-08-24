@@ -1,3 +1,5 @@
+This guide is designed to quickly get you up and running by walking you through the process of creating a basic payload using DropEngine. The first section covers how to select the individual components for your payload. The second walks you through building the payload using the selected components.
+
 # Module Selection
 
 DropEngine accepts a list of module names from the command line and uses them to construct a payload. To make things a bit easier to follow, this guide will walk you through the process of listing the various types of modules needed to create a basic payload. Keep in mind that we're not actually executing anything yet. We're just seeing what modules are available and describing what they do.
