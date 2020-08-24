@@ -1,4 +1,4 @@
-# Building Payloads
+This section describes how to build payloads using DropEngine.
 
 At minimum, we need to run DropEngine with the following flags to generate a payload:
 
