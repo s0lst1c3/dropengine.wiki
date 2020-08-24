@@ -3,7 +3,7 @@
 ## [Setup](Setup)
 ## [Quick Start Guide](Quick-Start-Guide)
 * ### [I. Module Selection](Quick-Start-Guide#module-selectio)
-* ### [II. Creating the Payload(Quick-Start-Guide#creating-the-payload)
+* ### [II. Creating the Payload](Quick-Start-Guide#creating-the-payload)
 ## [Operational Guidance](Operational-Guidance)
 * ### [I. Conceptual Overview](I.-Conceptual-Overview)
 * ### [II. Building Payloads](II.-Building-Payloads)
