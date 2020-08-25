@@ -198,7 +198,8 @@ We've now explored the various payload components available to us and selected t
 To run DropEngine with these selections, use the following command (note that the --shellcode flag should point to your shellcode, and the -o flag will specify the output path):
 
 ```
-(venv) s0lst1c3@DESKTOP-NC0U49D:/mnt/c/Users/s0lst1c3/obfuscation$ python dropengine.py --interface csharp_runner_interface \
+(venv) s0lst1c3@DESKTOP-NC0U49D:/mnt/c/Users/s0lst1c3/obfuscation$ python dropengine.py --build \
+--interface csharp_runner_interface \
 --crypter crypter_aes \
 --decrypter decrypter_csharp_rijndael_aes \
 --ekey ekey_static \
