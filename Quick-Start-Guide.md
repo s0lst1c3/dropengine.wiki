@@ -37,7 +37,7 @@ To get a list of available interfaces, use the `--list interfaces` flag as shown
 python dropengine.py --list interfaces
 ```
 
-Example Output:
+**Example Output:**
 ```
 (venv) s0lst1c3@DESKTOP-NC0U49D:/mnt/c/Users/s0lst1c3/obfuscation$ python dropengine.py --list interfaces
 
