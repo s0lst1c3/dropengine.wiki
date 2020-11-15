@@ -6,12 +6,12 @@ DropEngine accepts a list of module names from the command line and uses them to
 
 First, we need to decide what kind of shellcode runner we want to use. To get a list of available shellcode runners, use the `--list runners` flag:
 
-Command:
+**Command:**
 ```
 python dropengine.py --list runners
 ```
 
-Example Output:
+**Example Output:**
 
 ```
 (venv) s0lst1c3@DESKTOP-NC0U49D:/mnt/c/Users/s0lst1c3/obfuscation$ python dropengine.py --list runners
@@ -32,7 +32,7 @@ Next, we'll need to select an interface module that is compatible with our shell
 
 To get a list of available interfaces, use the `--list interfaces` flag as shown in the following example:
 
-Command:
+**Command:**
 ```
 python dropengine.py --list interfaces
 ```
@@ -50,12 +50,12 @@ As you can see from the Example Output shown above, the only available interface
 
 Next, let's decide on a crypter to protect our shellcode. To obtain a list of available crypters, use the `--list crypters` flag as shown below:
 
-Command:
+**Command:**
 ```
 python dropengine.py --list crypters
 ```
 
-Example Output:
+**Example Output:**
 ```
 (venv) s0lst1c3@DESKTOP-NC0U49D:/mnt/c/Users/s0lst1c3/obfuscation$ python dropengine.py --list crypters 
 
@@ -71,12 +71,12 @@ As with our interfaces, we really only have one crypter module available at this
 
 We'll also need a decrypter module to convert our shellcode back into plaintext. To get a list of decrypters, use the `--list decrypters` command:
 
-Command:
+**Command:**
 ```
 decrypter - decrypter_csharp_rijndael_aes
 ```
 
-Example Output:
+**Example Output:**
 ```
 (venv) s0lst1c3@DESKTOP-NC0U49D:/mnt/c/Users/s0lst1c3/obfuscation$ python dropengine.py --list decrypters
 
@@ -91,12 +91,12 @@ We'll go ahead and use the "decrypter_csharp_rijndael_aes", since it's compatibl
 
 Now we need to select encryption and decryption key modules to use with our selected crypter and decrypter. To list all available crypters and decrypters, use the `--list ekeys dkeys` command as shown below:
 
-Command:
+**Command:**
 ```
  python dropengine.py --list ekeys dkeys
 ```
 
-Example Output:
+**Example Output:**
 ```
 (venv) s0lst1c3@DESKTOP-NC0U49D:/mnt/c/Users/s0lst1c3/obfuscation$ python dropengine.py --list ekeys dkeys
 
@@ -141,12 +141,12 @@ Let's keep things simple for now and use the two static key modules: "dkey_cshar
 
 Next, we need to select an executor module to execute our raw shellcode. To get a list of available executors:
 
-Command:
+**Command:**
 ```
 python dropengine.py --list executors
 ```
 
-Example Output:
+**Example Output:**
 ```
 (venv) s0lst1c3@DESKTOP-NC0U49D:/mnt/c/Users/s0lst1c3/obfuscation$ python dropengine.py --list executors
 
@@ -161,12 +161,12 @@ At this time, our only compatible executor is "executor_csharp_virtual_alloc_thr
 
 Finally, we just need to select a mutator module to perform symbol transformation on our completed payload. To get a list of available mutators, use the `--list mutators` command:
 
-Command:
+**Command:**
 ```
 python dropengine.py --list mutators
 ```
 
-Example Output:
+**Example Output:**
 ```
 (venv) s0lst1c3@DESKTOP-NC0U49D:/mnt/c/Users/s0lst1c3/obfuscation$ python dropengine.py --list mutators
 
