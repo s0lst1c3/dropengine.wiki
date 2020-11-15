@@ -17,4 +17,5 @@
   * [IV.2  EKeys and DKeys](IV.-Payload-Encryption-Modules#ekeys-and-dkeys)
 * ### [V. PreModules and PostModules](V.-PreModules-and-PostModules)
 * ### [VI. Mutator Modules](VI.-Mutator-Modules)
+## [Developer Guide](Developer Guide)
 ## [Acknowledgements](Acknowledgements)
