@@ -29,11 +29,7 @@ The subsections that follow will describe how these core modules types are struc
 
 ### Input Modules
 
-Input modules are 
-
 #### Crypter Modules
-
-
 
 Below is a template for creating a Crypter module.
 
@@ -109,13 +105,8 @@ As with all modules, must make a call to `super().__init__()` at the start of th
 * `compatible_interfaces` - a list of interface modules that are compatible with the module
 * `compatible_omodules` - a list of compatible output modules (for example, a ekey module will have a list of compatible dkey modules)
 
-
-
-
 ## How can I create modules by hand?
 
 ## Can I automate the module creation process?
 
 ## What kind of source code does module maker support?
-
-How to use module maker to convert code into 
