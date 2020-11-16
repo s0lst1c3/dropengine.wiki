@@ -64,7 +64,7 @@ All Crypter modules must have an `encrypt()` function that accepts plaintext she
 
 ## Required Attributes:
 
-As with all modules, must make a call to `super().__init__()` at the start of the
+As with all modules, must make a call to `super().__init__()` at the start of the constructor
 
 * `name` - the name of the module
 * `mtype` - the module type (must be set to 'crypter')
