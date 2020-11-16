@@ -20,6 +20,7 @@
 ## [Developer Guide](Developer-Guide)
 * ### [I. Creating Output Modules](I.-Creating-Output-Modules)
   * [I.1 Creating Output Modules by Hand](I.-Creating-Output-Modules#creating-output-modules-by-hand)
+  * [I.2 Generating Output Modules Using Module Maker](I.-Creating-Output-Modules#generating-output-modules-using-module-maker)
 * ### [II. Creating Crypter Modules](II.-Creating-Crypter-Modules)
 * ### [III. Creating EKey Modules](III.-Creating-EKey-Modules)
 * ### [IV. Creating Mutator Modules](IV.-Creating-Mutator-Modules)
