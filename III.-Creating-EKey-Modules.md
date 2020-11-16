@@ -60,8 +60,6 @@ All EKey modules must have a `generatet()` function that accepts no arguments, p
 
 ## Required Attributes:
 
-As with all modules, must make a call to `super().__init__()` at the start of the
-
 * `name` - the name of the module
 * `mtype` - the module type (must be set to 'ekey')
 * `author`- the name of the module author
