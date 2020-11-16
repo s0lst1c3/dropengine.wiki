@@ -6,10 +6,9 @@ From a developer's perspective, a module is dynamically loaded Python code that 
 * obfuscate or encrypt the payload
 * generate dependencies for other module types (e.g. generating encryption keys for crypter modules)
 
-
 All of DropEngine’s module types can be placed into one of the following broad categories:
 * Input module – desc exists
 * Output module – desc exists
 * Mutator – desc exists
 
-Both input modules and mutators are relatively straightforward and consist of a single Python file containing a class definition that follows a standardized format. The structure of these module categories are covered in the following subsections:
+Each subsection of this chapter describes the process for creating modules from these categories.
