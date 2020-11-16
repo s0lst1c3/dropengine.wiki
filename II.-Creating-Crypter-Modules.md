@@ -1,4 +1,4 @@
-# Crypter Modules
+# Creating Crypter Modules
 
 Crypters are Input Modules that convert plaintext shellcode into ciphertext. Below is a template for creating a Crypter module.
 
