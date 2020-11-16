@@ -1,5 +1,3 @@
-# Creating EKey Modules
-
 EKey modules are executed prior to payload generation, and are used to derive encryption keys that can be used by DropEngine's Crypter module to encrypt the payload. Below is a template for creating an EKey module.
 
 ## Template:
