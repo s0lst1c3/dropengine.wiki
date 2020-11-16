@@ -52,7 +52,7 @@ Crypter modules meet the following requirements:
 
 * Must be of type MCrypter
 * Must inherit from type Crypter
-* As with all modules, must make a call to `super().__init__()` at the start of the constructor
+* As with all modules, must make a call to `super().__init__()` at the start of the constructor.
 * Must have an `encrypt()` function (defined in the following subsection)
 
 ## Required Function: `encrypt()`
@@ -63,8 +63,6 @@ All Crypter modules must have an `encrypt()` function that accepts plaintext she
 * **Required output (dictionary with the following minimum structure):** `{ 'pt' : plaintext, 'ekey' : ekey_val, 'options' : self.args.__dict__ }`
 
 ## Required Attributes:
-
-As with all modules, must make a call to `super().__init__()` at the start of the constructor
 
 * `name` - the name of the module
 * `mtype` - the module type (must be set to 'crypter')
