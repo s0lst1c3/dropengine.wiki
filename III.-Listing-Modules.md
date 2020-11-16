@@ -67,12 +67,12 @@ Listing crypters:
 
 To list all modules compatible with a specific payload component, use the `--list`, `--compatible` flags as shown in the following example. Note that you must also use the flag corresponding to payload component's type. For example, if we want know all of the modules that are compatible with the DKey module dkey_csharp_static, we'd use the `--dkey` flag.
 
-**Command:*
+**Command:**
 ```
 ./dropengine.py --list --compatible --dkey dkey_csharp_static
 ```
 
-**Example Output:*
+**Example Output:**
 ```
 (venv) s0lst1c3@DESKTOP-NC0U49D:/mnt/c/Users/s0lst1c3/mmtest/dropengine$ ./dropengine.py --list --compatible --dkey dkey_csharp_static
 
