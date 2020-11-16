@@ -1,8 +1,8 @@
-#### Crypter Modules
+# Crypter Modules
 
 Crypters are Input Modules that convert plaintext shellcode into ciphertext. Below is a template for creating a Crypter module.
 
-**Template:**
+## Template:
 
 ```python
 import base64
@@ -46,7 +46,7 @@ class MCrypter(Crypter):
         }
 ```
 
-**Required Structure:**
+## Required Structure:
 
 Crypter modules meet the following requirements:
 
@@ -55,14 +55,14 @@ Crypter modules meet the following requirements:
 * As with all modules, must make a call to `super().__init__()` at the start of the constructor
 * Must have an `encrypt()` function (defined in the following subsection)
 
-**Required Function: `encrypt()`**
+## Required Function: `encrypt()`
 
 All Crypter modules must have an `encrypt()` function that accepts plaintext shellcode and an encryption key as input, performs some action, and then returns a dictionary containing the plaintext, encryption key, ciphertext, as well as any command line arguments passed to the module.
 
 * **Required inputs (positional arguments, in order):** plaintext, ekey_val
 * **Required output (dictionary with the following minimum structure):** `{ 'pt' : plaintext, 'ekey' : ekey_val, 'options' : self.args.__dict__ }`
 
-**Required Attributes:**
+## Required Attributes:
 
 As with all modules, must make a call to `super().__init__()` at the start of the
 
@@ -73,3 +73,31 @@ As with all modules, must make a call to `super().__init__()` at the start of th
 
 * `compatible_interfaces` - a list of interface modules that are compatible with the module
 * `compatible_omodules` - a list of compatible output modules (for example, a ekey module will have a list of compatible dkey modules)
+
+## Creating Crypter Modules Using the DropEngine Module Maker
+
+DropEngine's Module Maker can be used to easily create a skeleton from which to build a crypter module, as shown in the following example.
+ 
+**Command:**
+```
+python csharp_module_maker.py \
+--type crypter \
+--name skey_test_module \
+--author s0lst1c3 \
+--description itsacrypter \
+--compatible-omodules asdf \
+--compatible-interfaces csharp_runner_interface
+```
+
+**Example Output:**
+```
+python csharp_module_maker.py \
+--type crypter \
+--name test_module \
+--author s0lst1c3 \
+--description itsacrypter \
+--compatible-omodules asdf \
+--compatible-interfaces csharp_runner_interface 
+
+[*] Saved new module to path: modules/input/crypters/test_module.py
+```
