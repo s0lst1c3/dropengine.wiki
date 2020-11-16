@@ -477,5 +477,149 @@ public class TestClassName
 }
 ```
 
-We first need to obtain a complete list of symbol names from this file using the `csharp_ini_maker.py` script included with DropEngine. Point the script towards the CSharp file using the `--input-file` flag 
+We first need to obtain a complete list of symbol names from this block of code using the `csharp_ini_maker.py` script included with DropEngine. Point the script towards the code's source file using the `--input-file` flag, and use the `--output-file` flag to specify an output file where the symbols should be sent (see next example).
 
+```
+python csharp_ini_maker.py --input-file main.cs  --output-file main.ini
+```
+
+The `csharp_ini_maker.py` script will use an Abstract Syntax Tree (AST) created with ANTLR4 to enumerate all of the symbols in the source file and store them in the output file. Open up the output file, which should look something like this:
+
+```
+[vars]       
+hashed_key   
+rijAlg       
+decryptor    
+hashstring   
+iv
+
+[methods]    
+decrypt      
+
+[class_decls]
+TestClassName
+
+[params]
+ct
+ekey
+
+[delegates]
+
+[imports]
+System
+```
+
+Finally, point the `csharp_module_maker.py` script included with DropEngine at both the CSharp source file and the INI file generated in the previous step as shown in the following example. Note that the `--source-file` flag points to our source file, `--symbol-file` points to our symbol INI file, `--class-name` is used to specify the CSharp class name, and `--func-name` is used to specify the entrypoint function of our original block of code. The rest of the flags are used to pass metadata. All of the flags shown in this example are mandatory.
+
+```
+python csharp_module_maker.py \
+ --source-file main.cs \
+ --symbol-file main.ini \
+ --type decrypter \
+ --name test_decrypter \
+ --author s0lst1c3 \
+ --description itsamodule \
+ --class-name TestClassName \
+ --func-name decrypt \
+ --compatible-imodules asdf
+```
+
+Once you've run `csharp_module_maker.py`, you should have two files: a template file and a module class definition file. These files will automatically be saved to their correct locations within DropEngine's directory tree. Both files are shown below:
+**Template:**
+
+```csharp
+public class {{ special['class_name'] }}
+{
+    public static byte[] {{ func_name }}(byte[] {{ v['ct'] }}, byte[] {{ v['ekey'] }})
+    {
+        byte [] {{ v['iv'] }} = { };
+        SHA256Managed {{ v['hashstring'] }} = new SHA256Managed();
+        byte[] {{ v['hashed_key'] }} = {{ v['hashstring'] }}.ComputeHash({{ v['ekey'] }});
+
+            using (RijndaelManaged {{ v['rijAlg'] }} = new RijndaelManaged())
+            {
+                {{ v['rijAlg'] }}.Key = {{ v['hashed_key'] }};
+                {{ v['rijAlg'] }}.IV = {{ v['iv'] }};
+                {{ v['rijAlg'] }}.Padding = PaddingMode.PKCS7;
+                {{ v['rijAlg'] }}.BlockSize = 128;
+                {{ v['rijAlg'] }}.Mode = CipherMode.CBC;
+                ICryptoTransform {{ v['decryptor'] }} = {{ v['rijAlg'] }}.CreateDecryptor({{ v['rijAlg'] }}.Key, {{ v['rijAlg'] }}.IV);
+
+                return {{ v['decryptor'] }}.TransformFinalBlock({{ v['ct'] }}, 0, {{ v['ct'] }}.Length);
+            }
+    }
+}
+```
+
+**Module Class Definition:**
+
+```python
+import json
+import config
+
+from base.output.decrypter.csharp_decrypter import CSharpDecrypter
+
+class MDecrypter(CSharpDecrypter):
+
+    def __init__(self):
+
+        if config.debug:
+            print('calling MDecrypter.__init__()')
+        super().__init__()
+
+        self.name = 'test_decrypter'
+        self.mtype = 'decrypter'
+        self.author = 's0lst1c3'
+        self.description = 'itsamodule'
+
+        self.compatible_interfaces = [
+
+
+        ]
+
+        self.compatible_imodules = [
+
+
+            'asdf',
+
+        ]
+
+        self.functions = []
+        self._vars = [
+
+
+            'hashed_key',
+
+            'hashstring',
+
+            'decryptor',
+
+            'rijAlg',
+
+            'iv',
+
+            'decrypt',
+
+            'ekey',
+
+            'ct',
+
+        ]
+        self.comments = []
+        self.whitespaces = []
+
+        self.imports = [
+
+
+            'System',
+
+        ]
+
+        self.template = 'decrypters/test_decrypter.cs'
+
+        self.func_name = 'decrypt'
+        self.class_name = 'TestClassName'
+
+        self.mutate_func_name = True
+        self.mutate_class_name = True
+```
