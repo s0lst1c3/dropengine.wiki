@@ -82,7 +82,7 @@ DropEngine's Module Maker can be used to easily create a skeleton from which to 
 ```
 python csharp_module_maker.py \
 --type crypter \
---name skey_test_module \
+--name test_module \
 --author s0lst1c3 \
 --description itsacrypter \
 --compatible-omodules asdf \
