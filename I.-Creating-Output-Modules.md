@@ -446,3 +446,36 @@ class MDKey(CSharpDKey):
 ```
 
 # Generating Output Modules Using Module Maker
+
+The manual approach documented in the previous section can be time consuming and labor intensive, especially for larger templates. To solve this problem, DropEngine includes a standalone tool called Module Maker that uses ANTLR4 Abstract Syntax Trees (ASTs) to automate the process of turning raw payload components into DropEngine modules.
+
+Say we want to create a decrypter module from the following block of CSharp code:
+
+```csharp
+using System;
+
+public class TestClassName
+{
+    public static byte[] decrypt(byte[] ct, byte[] ekey)
+    {
+        byte [] iv = { };
+        SHA256Managed hashstring = new SHA256Managed();
+        byte[] hashed_key = hashstring.ComputeHash(ekey);
+
+            using (RijndaelManaged rijAlg = new RijndaelManaged())
+            {
+                rijAlg.Key = hashed_key;
+                rijAlg.IV = iv;
+                rijAlg.Padding = PaddingMode.PKCS7;
+                rijAlg.BlockSize = 128;
+                rijAlg.Mode = CipherMode.CBC;
+                ICryptoTransform decryptor = rijAlg.CreateDecryptor(rijAlg.Key, rijAlg.IV);
+
+                return decryptor.TransformFinalBlock(ct, 0, ct.Length);
+            }
+    }
+}
+```
+
+We first need to obtain a complete list of symbol names from this file using the `csharp_ini_maker.py` script included with DropEngine. Point the script towards the CSharp file using the `--input-file` flag 
+
