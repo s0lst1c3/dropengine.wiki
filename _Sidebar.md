@@ -21,8 +21,7 @@
 * ### [I. Creating Output Modules](I.-Creating-Output-Modules)
 * ### [II. Creating Crypter Modules](II.-Creating-Crypter-Modules)
 * ### [III. Creating EKey Modules](III.-Creating-EKey-Modules)
-* ### [IV. Creating DKey Modules](IV.-Creating-DKey-Modules)
-* ### [V. Creating Mutator Modules](V.-Creating-Mutator-Modules)
-* ### [VI. Creating Runner Modules](VI.-Creating-Runner-Modules)
+* ### [IV. Creating Mutator Modules](IV.-Creating-Mutator-Modules)
+* ### [V. Creating Runner Modules](V.-Creating-Runner-Modules)
 
 ## [Acknowledgements](Acknowledgements)
