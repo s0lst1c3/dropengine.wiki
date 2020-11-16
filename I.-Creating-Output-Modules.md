@@ -284,18 +284,165 @@ class MExample(CSharpExample):
 
 ### Step 6: Fill out module metadata
 
-___fill in__
+Ass with all modules, you will need to fill out the following metadata within the template:
+
+* `self.name` - the name of the module
+* `self.mtype` - the module type (for output modules, this should be set to one of the following: decrypters, dkeys, executors, runners, premodules, postmodules)
+* `self.author`- the name of the module author
+* `self.description` - a brief description of what the module does
+
+* `compatible_interfaces` - a list of interface modules that are compatible with the module
+* `compatible_omodules` - a list of compatible output modules (for example, an ekey module will have a list of compatible dkey modules)
+
+Our example with added metadata is shown below.
+
+```python
+import json
+import config
+
+from base.output.example.csharp_example import CSharpExample
+
+class MExample(CSharpExample):
+
+    def __init__(self):     
+
+        super().__init__()
+#...snip...
+
+        self.name = 'dkey_csharp_static'
+        self.mtype = 'dkey'
+        self.author = '@s0lst1c3'
+        self.description = 'Static dkey for testing purposes'
+
+        self.compatible_interfaces = [
+
+            'csharp_runner_interface',
+        ]
+        self.compatible_imodules = [
+
+            'ekey_static',
+        ]
+
+#...snip...
+
+```
 
 ### Step 7: Modify class definition
 
-__fill in__
+Next, we need to modify our class definition according to the following rules:
+
+* DKey modules should always have class type `MDKey` and inherit from `CSharpDKey`
+* Decrypter modules should always have class type `MDecrypter` and inherit from `CSharpDecrypter`
+* Executor modules should always have class type `MExecutor` and inherit from `CSharpExecutor`
+* PreModules modules should always have class type `MPreModule` and inherit from `CSharpPreModule`
+* PostModules modules should always have class type `MPostModule` and inherit from `CSharpPostModule`
+* PostModules modules should always have class type `MPostModule` and inherit from `CSharpPostModule`
+* Runner modules should always have class type `MRunner` and inherit from `ShellcodeRunner`
+
+In this example, we're creating a DKey module, so our class definition should look like this:
+
+```python
+import json
+import config
+
+from base.output.example.csharp_example import CSharpExample
+
+class MDKey(CSharpDKey):
+
+    def __init__(self):     
+
+        super().__init__()
+#...snip...
+```
 
 ### Step 7: Modify parent class import
 
-__fill in__
+Next, we need to modify the import statement for our module's parent class according to the following rules:
+
+* DKey modules must import `CSharpDKey` from `base.output.dkey.csharp_dkey`
+* Decrypter modules must import `CSharpDecrypter` from `base.output.decrypter.csharp_decrypter`
+* Executor modules must import `CSharpExecutor` from `base.output.executor.csharp_executor`
+* PreModule modules must import `CSharpPreModule` from `base.output.premodule.csharp_premodule`
+* PostModule modules must import `CSharpPostModule` from `base.output.postmodule.csharp_postmodule`
+* Runner modules must import `ShellcodeRunner` from `base.output.runner.runner`
+
+In this example, we're creating a DKey module, so our import statement should look like this:
 
 ### Step 8: Place Module Class Definition in its appropriate folder
 
-__fill in__
+```python
+import json
+import config
+
+from base.output.dkey.csharp_dkey import CSharpDKey
+
+class MDKey(CSharpDKey):
+
+    def __init__(self):     
+
+        super().__init__()
+#...snip...
+```
+
+## Putting it all together
+We should now have a finished DKey module that looks like this:
+
+**Module Class Definition**
+```python
+class MDKey(CSharpDKey):
+
+    def __init__(self):
+
+        if config.debug:
+            print('calling MDKey.__init__()')
+
+        super().__init__()
+
+        self.name = 'dkey_csharp_static'
+        self.mtype = 'dkey'
+        self.author = '@s0lst1c3'
+        self.description = 'Static dkey for testing purposes'
+
+        self.compatible_interfaces = [
+
+            'csharp_runner_interface',
+        ]
+        self.compatible_imodules = [
+
+            'ekey_static',
+        ]
+
+        self.functions = []
+        self._vars = [
+
+            'dkey',
+        ]
+        self.comments = []
+        self.whitespaces = []
+
+        self.imports = [
+            'System',
+        ]
+
+        self.template = 'dkeys/dkey_csharp_static.cs'
+
+        self.func_name = 'generate'
+        self.class_name = 'DKey'
+
+        self.mutate_func_name = True
+        self.mutate_class_name = True
+```
+
+**Template**
+```csharp
+{
+    public static string {{ func_name }}()
+    {
+        byte[] {{ v['dkey'] }} = {{ special['ekey_data']['val_array'] }};
+
+        return Encoding.UTF8.GetString({{ v['dkey'] }});
+    }
+}
+```
 
 # Generating Output Modules Using Module Maker
